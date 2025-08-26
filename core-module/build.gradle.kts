@@ -190,6 +190,17 @@ tasks.register("runAllTests") {
 
 tasks.register("buildAndTest") {
     group = "build"
+
     description = "Complete build and test cycle for core module"
     dependsOn("checkCodeQuality", "build", "runAllTests")
+}
+
+tasks.named<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("openApiGenerate") {
+    generatorName.set("kotlin")
+    inputSpec.set("${project.rootDir}/app/api/genesis-api.yml")
+    outputDir.
+
+    -+-----0
+12
+    set("$buildDir/generated")
 }

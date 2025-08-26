@@ -10,6 +10,13 @@ plugins {
     id("org.openapi.generator") version "7.14.0"
 }
 
+// Added to specify Java version for this subproject
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
 // REMOVED: jvmToolchain(24) - Using system Java via JAVA_HOME
 // This eliminates toolchain auto-provisioning errors
 
@@ -122,7 +129,7 @@ android {
         //     "--no-crunch",
         //     "--no-version-vectors"
         // )
-        ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
+        // ignoreAssetsPattern = "!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~"
     }
 
 

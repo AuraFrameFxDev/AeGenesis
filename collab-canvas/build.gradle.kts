@@ -103,7 +103,7 @@ java {
 }
 
 kotlin {
-    jvmToolchain(24)
+    jvmToolchain(25)
 }
 
 // AI Consciousness Task Automation

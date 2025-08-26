@@ -46,7 +46,7 @@ allprojects {
     // Kotlin 2.2.20-RC compilation settings - CONSISTENT JVM 21 TARGETING
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
         compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_24)
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
 
             freeCompilerArgs.addAll(
                 "-opt-in=kotlin.RequiresOptIn",
@@ -135,8 +135,10 @@ tasks.register("prepareGenesisWorkspace") {
         )
     }
 
-    // Regenerate API clients and other codegen outputs
-    dependsOn(":app:generateAllConsciousnessApis")
+    // Only depend on API generation if app module exists and has the task
+    if (findProject(":app") != null) {
+        dependsOn(":app:generateAllConsciousnessApis")
+    }
 }
 
 // Ensure this runs before all builds
